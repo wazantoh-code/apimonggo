@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mongodb-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://galeh:galeh@cluster0.mhovadv.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      - key: MY_SECRET_TOKEN
+        value: MySecretToken12345
